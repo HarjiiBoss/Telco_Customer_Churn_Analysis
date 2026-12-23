@@ -1,0 +1,9 @@
+segment_type,segment,customers,customer_share_pct,monthly_revenue,revenue_share_pct
+Contract,Month-to-month,2220,42.91,136447.05,43.05
+Contract,"Two year",1647,31.83,98840.55,31.18
+Contract,"One year",1307,25.26,81698.15,25.77
+"Internet service","Fiber optic",1799,34.77,168984.35,53.31
+"Internet service",DSL,1962,37.92,118136.15,37.27
+"Internet service",No,1413,27.31,29865.25,9.42
+"High-risk profile",Standard,4926,95.21,296884.15,93.66
+"High-risk profile","High risk",248,4.79,20101.6,6.34

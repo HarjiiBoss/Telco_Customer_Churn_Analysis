@@ -6,6 +6,7 @@
 > - "Place £1.67 million in annualised revenue at risk": £1.67M is the annualised monthly charges of customers who had already churned. It is revenue lost, not a forecast.
 > - "Insight 3 — High-risk customers are identifiable before churn" and the payment-method "early behavioural indicator": the profile was found by looking at who had churned (566 of the 814 had already left) and has not been tested on active customers.
 > - The executive summary carries the corrected insights and recommendations.
+> - **23 December 2026:** "Long-term customers generate substantially higher value", "losing long-term customers is especially costly" and the month-to-month share of revenue are also corrected; see README → Corrections.
 
 **Objective**
 

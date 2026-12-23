@@ -1,6 +1,6 @@
 # Telco Customer Churn Analysis
 
-Customer churn analysis of 7,043 telecom customers in MySQL and Microsoft Excel, organised around three questions: who churned, how much revenue they accounted for, and where the business is structurally exposed. Completed in July 2026 and brought in line with the Data Analysis Playbook v3.4 in October 2026.
+Customer churn analysis of 7,043 telecom customers in MySQL and Microsoft Excel, organised around three questions: who churned, how much revenue they accounted for, and where the business is structurally exposed. Completed in July 2026 and brought in line with the Data Analysis Playbook v3.4 in October 2026; explanations corrected in December 2026.
 
 > **Status:** Complete. 26.54% of customers churned, and they had been paying about £1.67M a year. Churn is concentrated in month-to-month contracts, the first 12 months of tenure, fibre-optic service and electronic-check payment.
 
@@ -15,11 +15,12 @@ Customer churn analysis of 7,043 telecom customers in MySQL and Microsoft Excel,
 | The same, annualised | **£1,669,570.20** |
 | Month-to-month churn rate | **42.71%** (one-year 11.27%, two-year 2.83%) |
 | First 12 months of tenure | **47.44%** churn rate; these customers are 55.5% of all churners |
-| Fibre-optic service | **62.11%** of monthly revenue, with the highest churn rate of any service (41.89%) |
+| Fibre-optic service | **62.11%** of all monthly charges (**53.31%** among customers who stayed), with the highest churn rate of any service (41.89%) |
 | Electronic-check payment | **45.29%** churn rate, about 3× the automatic payment rates (15.24–16.71%) |
-| Month-to-month customers' share of monthly revenue | **56.41%** (55.02% of customers) |
+| Month-to-month customers' share of all monthly charges | **56.41%** (**43.05%** among customers who stayed) |
 | Profile: month-to-month, over £70 a month, under 12 months' tenure | **814** customers, 69.53% churned: 3.3× the 20.92% rate for all other customers |
 
+- The source defines `Churn` as customers who left **within the last month**, and the company is fictional. A rate of 26.54% in one month is not realistic for a real business, so the rates are useful for comparing groups, not as a level to expect.
 - These are differences between groups in a single snapshot of customers. They show where churn happened, not why it happened, and they were not tested for statistical significance.
 - 566 of the 814 customers in the profile had already churned, and the profile has not been tested on customers who are still active. It describes past churn; it does not predict who will leave next.
 - The source data does not state a currency. Amounts are reported in pounds (£) for this project.
@@ -54,7 +55,7 @@ Which customer groups have the highest churn, how much monthly revenue did churn
 # Approach
 
 - **Three pillars:** Customer (who churned), Revenue (what they were paying) and Risk (how concentrated revenue is)
-- **Computation in SQL:** every metric is calculated by 22 MySQL queries, exported as 17 CSV files to `data/`
+- **Computation in SQL:** every metric is calculated by 22 MySQL queries, exported as 17 CSV files to `data/`. Four more queries and CSV files, added in December 2026, hold the evidence for the corrections
 - **Reporting in Excel:** the CSV files are loaded into the workbook with Power Query, summarised in a 10-KPI framework and presented on four dashboards
 - **Methods:** churn rates, shares and concentration by segment. No statistical testing or predictive modelling was used
 - **Stack:** MySQL Workbench, Microsoft Excel (Power Query, structured tables, charts)
@@ -111,7 +112,7 @@ Requirements: MySQL with MySQL Workbench, and Microsoft Excel with Power Query.
    ```
 2. Download `WA_Fn-UseC_-Telco-Customer-Churn.csv` from the Kaggle page above.
 3. In MySQL Workbench, create the schema `telco_churn` and import the CSV into a table named `customers` with the Table Data Import Wizard. Import `TotalCharges` as text so the 11 blank values are kept for cleaning. Check that the table has 7,043 rows.
-4. Run the scripts in `sql/` in order: `00_setup.sql` (cleaning), then `01a_exploration.sql` to `01e_advanced.sql`. Each query has a numbered heading comment.
+4. Run the scripts in `sql/` in order: `00_setup.sql` (cleaning), then `01a_exploration.sql` to `01e_advanced.sql`, and `01f_correction_checks.sql` (the December 2026 checks). Each query has a numbered heading comment.
 5. Export each analysis query's result as a CSV file into `data/`, using the file names already there. Compare them with the committed files: the values should match.
 6. Open `Telco_Churn_Analysis.xlsx`. To rebuild from your own exports, point each query at your `data/` folder (Data → Get Data → Data Source Settings → Change Source), then choose Data → Refresh All.
 7. Run the figure check from the [Data Analysis Playbook](https://github.com/HarjiiBoss/analytics-playbook):
@@ -127,7 +128,7 @@ Requirements: MySQL with MySQL Workbench, and Microsoft Excel with Power Query.
 ```text
 Telco_Customer_Churn_Analysis/
 ├── dashboard/                  # Dashboard images exported from the workbook
-├── data/                       # The 17 SQL outputs (CSV) loaded by the workbook
+├── data/                       # The 17 SQL outputs (CSV) loaded by the workbook, and 4 correction checks
 ├── docs/
 │   ├── index.html              # Project page (taofeeksalami.com/Telco_Customer_Churn_Analysis)
 │   ├── executive_summary.md    # Findings and recommendations for decision-makers
@@ -164,6 +165,20 @@ The code and documentation in this repository are released under the MIT License
 ---
 
 ## Corrections
+
+**23 December 2026**
+
+A review of the finished project found explanations the data does not support. No churn rate, count or headline total has changed. The evidence is in `sql/01f_correction_checks.sql` and its four CSV files in `data/`.
+
+- **What churn means:** the charter said `Churn = 'Yes'` means the customer had left by the time of the snapshot. The Kaggle listing says they left within the last month. The definition is now stated, with the warning that 26.54% in one month is not realistic. £1.67M is the yearly value of the charges paid by those customers.
+- **Revenue concentration:** the month-to-month (56.41%) and fibre-optic (62.11%) shares include customers who had already left. Among customers who stayed, the shares are 43.05% and 53.31%, so "over half of recurring revenue" was wrong for month-to-month contracts.
+- **Contract value:** two-year customers have paid 2.7× more in total, but they have also stayed longer (56.7 months on average against 18.0). Among customers past 36 months, the averages are close: £4,226.96 against £4,162.52. The claim that customer value increases with contract length is removed.
+- **"Estimated LTV":** the figure is average tenure × average monthly charge, which estimates what customers have paid so far, not their lifetime value. It is relabelled on the dashboard and project page. The £5,316.90 for churned two-year customers rests on 48 customers.
+- **"Losing its highest-value customers":** churned customers paid more per month (£74.44 against £61.27) but less in total (£1,531.80 against £2,555.34 on average). The claim is reworded.
+- **Annualised loss by segment (workbook):** the `Churn_Analysis` sheet used the overall average charge of churned customers for every segment. It now uses each segment's own charges. The largest relative error was for customers with no internet service: £100,940.64 is now £27,619.20.
+- **"Month-to-month contracts drive churn":** a causal title left on the project page is reworded.
+- **"Retained: £316K":** £316,985.75 rounds to £317K. Corrected on two dashboards.
+- **Blank `TotalCharges`:** all 11 customers have a tenure of 0, so the assumption that they are new customers is now marked validated.
 
 **29 October 2026**
 

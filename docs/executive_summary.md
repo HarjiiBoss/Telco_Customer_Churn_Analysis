@@ -1,19 +1,19 @@
 # Executive Summary
 
 **Telco Customer Churn Analysis**  
-Taofeek Salami · July 2026, revised October 2026
+Taofeek Salami · July 2026, revised December 2026
 
 ---
 
 ## Summary
 
-26.54% of customers churned (1,869 of 7,043). They had been paying £139,130.85 a month, 30.50% of all monthly charges, or about £1.67M a year. Churn is not spread evenly: it is highest among month-to-month customers, customers in their first year, fibre-optic customers and customers who pay by electronic check. The month-to-month and fibre-optic groups also hold most of the business's monthly revenue.
+26.54% of customers churned (1,869 of 7,043). They had been paying £139,130.85 a month, 30.50% of all monthly charges, or about £1.67M a year. Churn is not spread evenly: it is highest among month-to-month customers, customers in their first year, fibre-optic customers and customers who pay by electronic check. Among customers who stayed, fibre-optic customers pay 53.31% of monthly charges and month-to-month customers 43.05%.
 
 ---
 
 ## Background
 
-The data is a single snapshot of 7,043 customers of a telecom company: their contract, services, payment method, tenure, charges and whether they had churned. It has no dates, so it shows which customers left but not when, or how their behaviour changed beforehand. Every figure below was calculated in SQL and reported through an Excel dashboard.
+The data is a single snapshot of 7,043 customers of a fictional telecom company, published by IBM as sample data: their contract, services, payment method, tenure, charges and whether they had churned. The source defines churn as leaving within the last month. It has no dates, so it shows which customers left but not when, or how their behaviour changed beforehand. Every figure below was calculated in SQL and reported through an Excel dashboard.
 
 ---
 
@@ -35,19 +35,22 @@ Churned customers had an average tenure of 18.0 months, against 37.6 months for 
 - **Monthly charges paid by churned customers:** £139,130.85 of £456,116.60, or 30.50%. Annualised, £1,669,570.20.
 - **Charges by churn status:** churned customers were paying £74.44 a month on average, £13.17 more than retained customers (£61.27).
 - **Churn by charge level:** customers paying £70 or more a month churned at 35.48%, against 23.65% for £35–£70 and 10.86% for under £35.
-- **Revenue per customer by contract:** two-year customers average £3,728.93 in total charges, 2.7× month-to-month customers (£1,369.25).
+- **Revenue per customer by contract:** two-year customers average £3,728.93 in total charges, 2.7× month-to-month customers (£1,369.25). They have also stayed longer, 56.7 months on average against 18.0. Among customers past 36 months, the averages are close (£4,226.96 and £4,162.52).
+- **Total paid by churn status:** churned customers paid more per month but less in total, £1,531.80 on average against £2,555.34 for customers who stayed.
 
 ### Concentration
 
-- **Month-to-month contracts:** 55.02% of customers and 56.41% of monthly revenue, in the contract type with the highest churn rate.
-- **Fibre-optic service:** 62.11% of monthly revenue, in the service with the highest churn rate.
+Shares are given for all customers in the snapshot, and for the customers who stayed.
+
+- **Month-to-month contracts:** 56.41% of all monthly charges, and 43.05% among customers who stayed, in the contract type with the highest churn rate.
+- **Fibre-optic service:** 62.11% of all monthly charges, and 53.31% among customers who stayed, in the service with the highest churn rate.
 - **One profile:** customers on month-to-month contracts, paying over £70 a month, with under 12 months' tenure. 814 customers fit it, and 69.53% of them churned, 3.3× the 20.92% rate for all other customers.
 
 ---
 
 ## What This Means
 
-Retention effort is likely to matter most where churn and revenue overlap: month-to-month customers in their first year, and fibre-optic customers. These groups have the highest churn rates, and month-to-month and fibre-optic customers also hold most of the business's monthly revenue (56.41% and 62.11%).
+Retention effort is likely to matter most where churn and revenue overlap: month-to-month customers in their first year, and fibre-optic customers. These groups have the highest churn rates, and among customers who stayed, fibre-optic customers still pay more than half of monthly charges (53.31%) and month-to-month customers 43.05%.
 
 ---
 
@@ -65,10 +68,11 @@ Retention effort is likely to matter most where churn and revenue overlap: month
 
 - **Association, not cause.** Every finding compares churn rates between groups. The groups overlap (one customer can be on a month-to-month contract, on fibre optic and in their first year at once), and no test separates their effects, so none of the differences can be read as a cause.
 - **No significance testing.** The differences between groups were not tested statistically. Most are large and the groups contain hundreds or thousands of customers, but the smallest comparisons (such as the 15 one-year customers in their first 12 months on the highest charges) are too small to rely on.
+- **The churn rate is not a realistic level.** The source defines churn as leaving within the last month. Losing 26.54% of customers in one month is not plausible for a real business, so the rates are useful for comparing groups only.
 - **Single snapshot.** With no dates, the data cannot show churn over time, seasonal patterns or what customers did before leaving.
 - **Revenue lost is a snapshot.** The £1.67M annualises the monthly charges of customers who had already churned. It is not a forecast of future losses.
 - **Currency.** The source data does not state a currency; amounts are reported in pounds (£).
-- **Data source.** This is public IBM sample data, so the findings illustrate the method and are not evidence about a real company.
+- **Data source.** This is public IBM sample data about a fictional company, so the findings illustrate the method and are not evidence about a real company.
 
 ---
 

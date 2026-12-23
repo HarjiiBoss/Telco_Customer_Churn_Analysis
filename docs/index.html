@@ -639,7 +639,7 @@
       <div class="kpi-card">
         <div class="kpi-label">Overall Churn Rate</div>
         <div class="kpi-value danger">26.54%</div>
-        <div class="kpi-context">1,869 of 7,043 customers</div>
+        <div class="kpi-context">1,869 of 7,043 customers; left within the last month</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Monthly Revenue Lost</div>
@@ -687,7 +687,7 @@
     <div class="dashboard-wrap reveal">
       <img src="https://raw.githubusercontent.com/HarjiiBoss/Telco_Customer_Churn_Analysis/main/dashboard/03_revenue_dashboard.png" alt="Revenue Dashboard" />
     </div>
-    <div class="dashboard-caption reveal">03 — Revenue: revenue lost to churn, customer value, and estimated lifetime value by segment</div>
+    <div class="dashboard-caption reveal">03 — Revenue: revenue lost to churn, revenue per customer, and estimated charges paid to date by contract</div>
 
     <div class="dashboard-wrap reveal">
       <img src="https://raw.githubusercontent.com/HarjiiBoss/Telco_Customer_Churn_Analysis/main/dashboard/04_risk_dashboard.png" alt="Risk Dashboard" />
@@ -703,7 +703,7 @@
 
       <div class="finding-card">
         <div class="finding-category">Contract Type</div>
-        <div class="finding-title">Month-to-Month Contracts Drive Churn — 15× Higher Than Two-Year</div>
+        <div class="finding-title">Month-to-Month Contracts Have the Highest Churn Rate — 15× Two-Year</div>
         <div class="finding-body">Month-to-month customers churn at <span class="danger">42.71%</span>, compared to 11.3% for one-year and just 2.8% for two-year contracts. Contract type shows the widest gap in churn rates of any variable analysed.</div>
         <div class="finding-number">01</div>
       </div>
@@ -717,7 +717,7 @@
 
       <div class="finding-card">
         <div class="finding-category">Internet Service</div>
-        <div class="finding-title">Fiber Optic Customers Churn at 41.89% Despite Driving Most Revenue</div>
+        <div class="finding-title">Fiber Optic Customers Churn at 41.89% and Bring In the Most Revenue</div>
         <div class="finding-body">Fiber optic churn (<span class="danger">41.89%</span>) is more than double DSL (19.0%) and far above no-internet customers (7.4%) — a service-specific retention challenge tied to the business's largest revenue source.</div>
         <div class="finding-number">03</div>
       </div>
@@ -747,22 +747,22 @@
 
       <div class="finding-card">
         <div class="finding-category">Customer Value</div>
-        <div class="finding-title">The Business Is Losing Its Highest-Value Customers</div>
-        <div class="finding-body">Churned customers pay <strong>£74.44/month</strong> on average versus £61.27 for retained customers — roughly <span class="danger">£13 more per month</span> walking out the door with every churned account.</div>
+        <div class="finding-title">Churned Customers Paid More per Month, but Less in Total</div>
+        <div class="finding-body">Churned customers pay <strong>£74.44/month</strong> on average versus £61.27 for retained customers. In total they had paid less, £1,531.80 on average against £2,555.34, having stayed 18.0 months against 37.6.</div>
         <div class="finding-number">06</div>
       </div>
 
       <div class="finding-card">
         <div class="finding-category">Contract Value</div>
-        <div class="finding-title">Two-Year Contracts Generate 2.7× More Revenue per Customer</div>
-        <div class="finding-body">Average revenue per customer reaches <strong>£3,728.93</strong> on two-year contracts versus just £1,369.25 on month-to-month — despite month-to-month generating the highest total revenue through sheer customer volume.</div>
+        <div class="finding-title">Two-Year Customers Have Paid 2.7× More, and Stayed Longer</div>
+        <div class="finding-body">Average revenue per customer reaches <strong>£3,728.93</strong> on two-year contracts versus £1,369.25 on month-to-month. They have also stayed longer, 56.7 months against 18.0. Past 36 months, the averages are close: £4,226.96 and £4,162.52.</div>
         <div class="finding-number">07</div>
       </div>
 
       <div class="finding-card">
-        <div class="finding-category">Lifetime Value</div>
-        <div class="finding-title">Churned Two-Year Customers Carried 5× the LTV of Churned M2M Customers</div>
-        <div class="finding-body">Estimated LTV for churned two-year customers is <strong>£5,316.90</strong>, versus £1,023.51 for churned month-to-month customers — churned customers on longer contracts had stayed longer and paid more before leaving.</div>
+        <div class="finding-category">Charges Paid to Date</div>
+        <div class="finding-title">Churned Two-Year Customers Had Paid About 5× as Much as Churned M2M Customers</div>
+        <div class="finding-body">Churned two-year customers had paid an estimated <strong>£5,316.90</strong>, versus £1,023.51 for churned month-to-month customers. They had stayed longer, and there are only 48 of them. This is average tenure × average charge, not a lifetime value.</div>
         <div class="finding-number">08</div>
       </div>
 
@@ -777,15 +777,15 @@
 
       <div class="finding-card">
         <div class="finding-category">Contract Concentration</div>
-        <div class="finding-title">Month-to-Month Customers Generate 56.41% of Monthly Revenue</div>
-        <div class="finding-body">Month-to-month customers make up <strong>55.02%</strong> of the customer base but <span class="danger">56.41%</span> of monthly revenue — meaning over half of recurring revenue sits in the contract type with the highest churn rate.</div>
+        <div class="finding-title">Month-to-Month Customers Pay 43.05% of the Revenue That Remains</div>
+        <div class="finding-body">Month-to-month customers make up <strong>55.02%</strong> of the customer base but <span class="danger">56.41%</span> of all monthly charges, but that includes customers who had left. Among customers who stayed, the share is <strong>43.05%</strong>.</div>
         <div class="finding-number">09</div>
       </div>
 
       <div class="finding-card">
         <div class="finding-category">Service Concentration</div>
         <div class="finding-title">Fiber Optic Represents the Largest Single Concentration Risk</div>
-        <div class="finding-body">Fiber optic contributes <span class="danger">62.11%</span> of monthly revenue while also recording the highest churn rate (41.89%) of any internet service — high dependency and high attrition in the same category.</div>
+        <div class="finding-body">Fiber optic contributes <span class="danger">62.11%</span> of all monthly charges, and 53.31% among customers who stayed, with the highest churn rate (41.89%) of any internet service.</div>
         <div class="finding-number">10</div>
       </div>
 
@@ -800,7 +800,7 @@
 
     <div class="data-note reveal">
       <div class="data-note-label">Structural Flag</div>
-      <p>The business's two largest revenue sources — month-to-month contracts and fiber optic service — are also its two highest-churn segments. This concentration means retention initiatives targeted at these two groups carry disproportionate revenue protection value relative to broader, undifferentiated retention spend.</p>
+      <p>The business's two largest revenue sources — month-to-month contracts and fiber optic service — are also its two highest-churn segments. Among customers who stayed, they account for 43.05% and 53.31% of monthly charges, so these groups are a sensible place to test retention measures first.</p>
     </div>
   </section>
 
@@ -828,7 +828,7 @@
         </div>
         <div class="insight-right">
           <div class="insight-title">Encourage Long-Term Contract Adoption</div>
-          <div class="insight-text">Month-to-month churn (<span class="danger">42.71%</span>) is 15× that of two-year contracts. Discounted annual plans, contract upgrade incentives, and renewal promotions could shift customers toward materially lower-churn, higher-LTV agreements.</div>
+          <div class="insight-text">Month-to-month churn (<span class="danger">42.71%</span>) is 15× that of two-year contracts. Discounted annual plans, contract upgrade incentives, and renewal promotions are worth testing, to see whether customers who switch stay longer.</div>
         </div>
       </div>
 
@@ -839,7 +839,7 @@
         </div>
         <div class="insight-right">
           <div class="insight-title">Investigate the Fiber Optic Customer Experience</div>
-          <div class="insight-text">Fiber optic generates <strong>62.11%</strong> of revenue while recording the highest churn rate in the dataset. A targeted review of service quality, pricing competitiveness, and support interactions is warranted given the scale of revenue dependency.</div>
+          <div class="insight-text">Fiber optic brings in <strong>62.11%</strong> of all monthly charges while recording the highest churn rate in the dataset. A targeted review of service quality, pricing competitiveness, and support interactions is warranted given the scale of revenue dependency.</div>
         </div>
       </div>
 
@@ -896,7 +896,7 @@
       <div class="process-card">
         <div class="process-phase">Phase 4–6</div>
         <div class="process-title">Analytical Layers</div>
-        <div class="process-desc">Built Customer, Revenue, and Risk analytical layers — churn by segment, revenue exposure, LTV, and concentration risk.</div>
+        <div class="process-desc">Built Customer, Revenue, and Risk analytical layers — churn by segment, revenue exposure, charges paid to date, and concentration risk.</div>
       </div>
       <div class="process-card">
         <div class="process-phase">Phase 7</div>
@@ -920,7 +920,7 @@
       <div class="deliverable-content">
         <div class="deliverable-label">Full Project Repository</div>
         <div class="deliverable-title">Telco Customer Churn Analysis — GitHub</div>
-        <div class="deliverable-desc">Repository contains 6 SQL files (22 queries), 17 exported CSV datasets, the complete Excel workbook with four executive dashboards, and full phase-by-phase documentation.</div>
+        <div class="deliverable-desc">Repository contains 7 SQL files (22 analysis queries and 4 correction checks), 21 exported CSV datasets, the complete Excel workbook with four executive dashboards, and full phase-by-phase documentation.</div>
         <a class="deliverable-link" href="https://github.com/HarjiiBoss/Telco_Customer_Churn_Analysis" target="_blank">View Repository →</a>
       </div>
     </div>

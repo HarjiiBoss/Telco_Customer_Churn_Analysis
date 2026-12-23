@@ -1,5 +1,9 @@
 # Phase 4 — Churn & Retention Analysis
 
+> **Correction note (23 December 2026).** This record is kept as written in July 2026. Corrections made since are listed in [README → Corrections](../README.md#corrections).
+>
+> - **Annualised Revenue Loss:** the column below multiplied each segment's churned customers by the overall average charge (£74.44). The workbook now uses each segment's own charges, from `data/annual_loss_by_segment.csv`. For example, month-to-month is £1,450,165.20, fibre optic £1,371,600.60 and no internet service £27,619.20.
+
 **Tool:** Microsoft Excel (Mac)  
 **Sheet:** `Churn_Analysis`  
 **Table:** `tbl_ChurnAnalysis`  

@@ -133,7 +133,7 @@ Every metric is computed in SQL (`sql/`) and exported to `data/`. The unit of an
 
 # Deliverables
 
-- 22 SQL queries in six scripts, and 17 CSV outputs; four correction queries in a seventh script, with four CSV outputs
+- 22 SQL queries in six scripts, and 17 CSV outputs; five correction queries in a seventh script, with five CSV outputs
 - Excel workbook with Power Query data layer, a 10-KPI framework and four dashboards
 - Executive summary, data dictionary, eleven phase records and the project page
 

@@ -25,7 +25,7 @@ Customer churn analysis of 7,043 telecom customers in MySQL and Microsoft Excel,
 - 566 of the 814 customers in the profile had already churned, and the profile has not been tested on customers who are still active. It describes past churn; it does not predict who will leave next.
 - The source data does not state a currency. Amounts are reported in pounds (£) for this project.
 
-**Project page:** [taofeeksalami.com/Telco_Customer_Churn_Analysis](https://taofeeksalami.com/Telco_Customer_Churn_Analysis) · **Full summary:** [docs/executive_summary.md](docs/executive_summary.md)
+**Project page:** [taofeeksalami.com/Telco_Customer_Churn_Analysis](https://taofeeksalami.com/Telco_Customer_Churn_Analysis) · **Full summary:** [docs/executive_summary.md](docs/executive_summary.md) · **Slides:** [docs/retention_test_slides.pdf](docs/retention_test_slides.pdf)
 
 ![Executive summary dashboard](dashboard/01_executive_summary_dashboard.png)
 
@@ -132,6 +132,7 @@ Telco_Customer_Churn_Analysis/
 ├── docs/
 │   ├── index.html              # Project page (taofeeksalami.com/Telco_Customer_Churn_Analysis)
 │   ├── executive_summary.md    # Findings and recommendations for decision-makers
+│   ├── retention_test_slides.pdf # Slides for the retention team and finance
 │   ├── data_dictionary.md      # Every table and column in the workbook
 │   ├── documentation_index.md  # Index of all project documents
 │   └── phase_00 … phase_10     # Phase records
@@ -151,6 +152,7 @@ Telco_Customer_Churn_Analysis/
 |----------|---------|
 | [PROJECT_INFO.md](PROJECT_INFO.md) | Project charter: question, metrics, scope, risks and limitations |
 | [docs/executive_summary.md](docs/executive_summary.md) | Findings, recommendations and limitations for decision-makers |
+| [docs/retention_test_slides.pdf](docs/retention_test_slides.pdf) | The slides for the retention team and finance: where to test an offer first, what the money figures mean, and the limits |
 | [docs/data_dictionary.md](docs/data_dictionary.md) | Definition of every table and column in the workbook |
 | [docs/published_surfaces.md](docs/published_surfaces.md) | Every place the findings appear outside this repository |
 | [docs/documentation_index.md](docs/documentation_index.md) | Index of all project documents |

@@ -11,6 +11,7 @@ Central list of the project's documents. The project was run in eleven phases be
 | [README.md](../README.md) | Results, approach, reproducibility and corrections | ☑ Complete | 2026-12-23 |
 | [PROJECT_INFO.md](../PROJECT_INFO.md) | Project charter, written retrospectively: question, scope, metric definitions, risks, assumptions | ☑ Complete | 2026-12-23 |
 | [executive_summary.md](executive_summary.md) | Findings, recommendations and limitations for decision-makers | ☑ Complete | 2026-12-23 |
+| [retention_test_slides.pdf](retention_test_slides.pdf) | Slides for the retention team and finance | ☑ Complete | 2026-12-23 |
 | [data_dictionary.md](data_dictionary.md) | Every table and column in the workbook | ☑ Complete (moved from the repository root on 2026-10-29) | 2026-12-23 |
 | [published_surfaces.md](published_surfaces.md) | Every place the findings appear outside this repository (moved from the README on 2026-10-30) | ☑ Complete | 2026-12-23 |
 | [index.html](index.html) | Project page, published at taofeeksalami.com/Telco_Customer_Churn_Analysis | ☑ Complete | 2026-12-23 |

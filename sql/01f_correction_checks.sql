@@ -107,3 +107,21 @@ FROM customers
 WHERE TotalCharges IS NULL
 GROUP BY tenure, Contract, Churn
 ORDER BY Contract;
+
+-- Query 5: Churn by internet service within contract type
+-- Export: data/churn_by_service_and_contract.csv
+-- Fibre customers are more often month-to-month, so contract could explain part of
+-- fibre's higher churn. Comparing services within one contract type removes that part.
+SELECT
+    InternetService,
+    Contract,
+    COUNT(*) AS customers,
+    -- share of each service's customers on this contract
+    ROUND(COUNT(*) * 100.0 / SUM(COUNT(*)) OVER (PARTITION BY InternetService), 2) AS service_share_pct,
+    SUM(CASE WHEN Churn = 'Yes' THEN 1 ELSE 0 END) AS churned,
+    ROUND(SUM(CASE WHEN Churn = 'Yes' THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 2) AS churn_rate_pct
+FROM customers
+GROUP BY InternetService, Contract
+ORDER BY InternetService, customers DESC;
+
+

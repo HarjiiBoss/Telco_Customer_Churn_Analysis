@@ -55,7 +55,7 @@ Which customer groups have the highest churn, how much monthly revenue did churn
 # Approach
 
 - **Three pillars:** Customer (who churned), Revenue (what they were paying) and Risk (how concentrated revenue is)
-- **Computation in SQL:** every metric is calculated by 22 MySQL queries, exported as 17 CSV files to `data/`. Four more queries and CSV files, added in December 2026, hold the evidence for the corrections
+- **Computation in SQL:** every metric is calculated by 22 MySQL queries, exported as 17 CSV files to `data/`. Five more queries and CSV files, added in December 2026, hold the evidence for the corrections
 - **Reporting in Excel:** the CSV files are loaded into the workbook with Power Query, summarised in a 10-KPI framework and presented on four dashboards
 - **Methods:** churn rates, shares and concentration by segment. No statistical testing or predictive modelling was used
 - **Stack:** MySQL Workbench, Microsoft Excel (Power Query, structured tables, charts)
@@ -128,7 +128,7 @@ Requirements: MySQL with MySQL Workbench, and Microsoft Excel with Power Query.
 ```text
 Telco_Customer_Churn_Analysis/
 ├── dashboard/                  # Dashboard images exported from the workbook
-├── data/                       # The 17 SQL outputs (CSV) loaded by the workbook, and 4 correction checks
+├── data/                       # The 17 SQL outputs (CSV) loaded by the workbook, and 5 correction checks
 ├── docs/
 │   ├── index.html              # Project page (taofeeksalami.com/Telco_Customer_Churn_Analysis)
 │   ├── executive_summary.md    # Findings and recommendations for decision-makers
@@ -168,7 +168,7 @@ The code and documentation in this repository are released under the MIT License
 
 **23 December 2026**
 
-A review of the finished project found explanations the data does not support. No churn rate, count or headline total has changed. The evidence is in `sql/01f_correction_checks.sql` and its four CSV files in `data/`.
+A review of the finished project found explanations the data does not support. No churn rate, count or headline total has changed. The evidence is in `sql/01f_correction_checks.sql` and its five CSV files in `data/`.
 
 - **What churn means:** the charter said `Churn = 'Yes'` means the customer had left by the time of the snapshot. The Kaggle listing says they left within the last month. The definition is now stated, with the warning that 26.54% in one month is not realistic. £1.67M is the yearly value of the charges paid by those customers.
 - **Revenue concentration:** the month-to-month (56.41%) and fibre-optic (62.11%) shares include customers who had already left. Among customers who stayed, the shares are 43.05% and 53.31%, so "over half of recurring revenue" was wrong for month-to-month contracts.

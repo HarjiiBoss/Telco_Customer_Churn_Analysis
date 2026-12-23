@@ -8,3 +8,5 @@
 3.3×     # high-risk vs all other customers: high_risk_customers.csv 69.53% / 20.92% = 3.32
 2.7×     # revenue_by_contract.csv avg_revenue_per_customer, Two year 3,728.93 / Month-to-month 1,369.25 = 2.72 (table excludes the 11 customers with no TotalCharges, phase_00_setup.md)
 £13.17   # churned vs retained average monthly charge: avg_charges_by_churn.csv 74.44 - 61.27
+£316K    # quoted in Corrections only: the old, wrongly rounded dashboard label for £316,985.75
+£100,940.64  # quoted in Corrections only: the old workbook figure, 113 × £74.44 × 12

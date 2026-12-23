@@ -5,6 +5,8 @@
 > - "Contract structure is the strongest predictor of churn": no predictive model was fitted. Month-to-month contracts have the highest churn rate of the groups compared.
 > - "High-risk customers are clearly identifiable before churn occurs": 566 of the 814 customers in the profile had already churned, and the profile has not been tested on active customers. It describes where churn happened.
 > - "Revenue at risk" here means monthly charges paid by customers who had already churned; it is now called revenue lost to churn.
+> - **23 December 2026:** "High-value churners", "2.7x more revenue" and "long-term contracts significantly increase customer value": churned customers paid more per month but less in total, and two-year customers have paid more because they have stayed longer. "Estimated LTV" is charges paid to date.
+> - **23 December 2026:** the contract and fibre revenue shares include customers who had already left. Among customers who stayed they are 43.05% and 53.31%.
 
 **Tool:** MySQL Workbench  
 **Schema:** telco_churn  

@@ -5,6 +5,7 @@
 > - Dashboard labels "Revenue at Risk" are now "Revenue Lost to Churn".
 > - "Behavioural drivers", "most likely to churn" and "strongest predictors": the dashboards show which groups have the highest churn rates. No predictive model was fitted and no causes were tested.
 > - The Revenue dashboard's second KPI card was linked to the wrong cell, and the Customer dashboard stated 47.44% as a share of churn rather than a churn rate. Both were fixed on 29 October 2026.
+> - **23 December 2026:** findings text on the Executive, Revenue and Risk dashboards corrected: revenue shares, charges paid to date in place of LTV, and £317K retained.
 
 **Tool:** Microsoft Excel (Mac)  
 **Workbook:** `Telco_Churn_Analysis.xlsx`  

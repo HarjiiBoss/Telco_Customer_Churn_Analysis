@@ -14,7 +14,7 @@
 | Tools | MySQL Workbench (computation), Microsoft Excel with Power Query (reporting) |
 | Author | Taofeek Salami |
 | Analysis period | July 2026 |
-| Status | Complete; revised October 2026 (see README → Corrections) |
+| Status | Complete; revised October and December 2026 (see README → Corrections) |
 
 ---
 
@@ -22,7 +22,7 @@
 
 A subscription telecom company bills customers monthly on month-to-month, one-year or two-year contracts. Customers who leave take their monthly charges with them. The business wants to know where churn is concentrated so it can decide where retention effort should go.
 
-This is a portfolio project on public IBM sample data. The stakeholders below are modelled on a typical subscription business.
+This is a portfolio project on public IBM sample data about a fictional company. The stakeholders below are modelled on a typical subscription business.
 
 ---
 
@@ -90,15 +90,16 @@ Every metric is computed in SQL (`sql/`) and exported to `data/`. The unit of an
 
 | Metric | Calculation | Denominator | Time window | Units |
 |--------|-------------|-------------|-------------|-------|
-| Churn rate | Customers with `Churn = 'Yes'` ÷ customers | Customers in the group | Status at the snapshot | % of customers |
+| Churn rate | Customers with `Churn = 'Yes'` ÷ customers | Customers in the group | Left within the last month, as defined by the source | % of customers |
 | Share of churners | Churned customers in the group ÷ all churned customers | All 1,869 churned customers | Snapshot | % of churners |
 | Customer share | Customers in the group ÷ all customers | All 7,043 customers | Snapshot | % of customers |
 | Monthly revenue lost to churn | Sum of `MonthlyCharges` for churned customers | — | One month, at the snapshot | £ per month |
 | Share of monthly charges lost | Monthly revenue lost ÷ all monthly charges | All customers' monthly charges | One month | % of monthly charges (a share, not a rate) |
 | Annualised revenue lost | Monthly revenue lost × 12 | — | Twelve months | £ per year. Annualises a snapshot; not a forecast |
-| Revenue share | Group's monthly charges ÷ all monthly charges | All customers' monthly charges | One month | % of monthly revenue |
+| Revenue share | Group's monthly charges ÷ all monthly charges | All customers' monthly charges, including customers who had left | One month | % of monthly charges |
+| Remaining revenue share | Group's monthly charges ÷ monthly charges, `Churn = 'No'` only | Monthly charges of the 5,174 customers who stayed | One month | % of remaining monthly charges. Added December 2026 |
 | Average revenue per customer | Sum of `TotalCharges` ÷ customers | Customers with a recorded `TotalCharges` (excludes the 11 blanks) | Each customer's whole tenure | £ |
-| Estimated lifetime value | Average tenure × average monthly charge, by contract and churn status | Customers in the group | Whole tenure | £. A rough group-level estimate, not a customer-level model |
+| Estimated charges paid to date (called "estimated LTV" in the workbook tables) | Average tenure × average monthly charge, by contract and churn status | Customers in the group | Tenure so far | £. A rough group-level estimate of what has been paid, not a lifetime value: it leaves out everything customers who stayed will pay later |
 
 **Group definitions.** Tenure bands: 0–12 months (tenure 0 to 12 inclusive, described as the first year), 13–36 months, 37+ months. Charge tiers: low (under £35), mid (£35 to under £70), high (£70 or more). High-risk profile: month-to-month contract, `MonthlyCharges` over £70 and tenure under 12 months.
 
@@ -112,6 +113,8 @@ Every metric is computed in SQL (`sql/`) and exported to `data/`. The unit of an
 |------|--------|--------------------|
 | Overlapping groups | Contract, tenure, service and payment are related, so a high churn rate in one may reflect another | Reported as associations only; testing them together is listed as next work |
 | Outcome-defined profile | The high-risk profile was found by looking at who churned, so it fits past churn by design | Described as where churn happened; recommended to test it on active customers before use |
+| Churn window | The source says churn is the last month only, and 26.54% in a month is not realistic | Stated in the README, summary and project page; rates used to compare groups, not as a real company's level |
+| Leavers inside revenue shares | The July concentration figures include customers who had already left | Found in December 2026. Shares among customers who stayed are reported next to them (`data/remaining_revenue_by_segment.csv`) |
 | Snapshot data | No dates, so no trends, cohorts or causes | Stated in every summary; time-based analysis listed as next work |
 | Unstated currency | Amounts could be misread | Currency note in the README, data dictionary and summaries |
 
@@ -121,16 +124,16 @@ Every metric is computed in SQL (`sql/`) and exported to `data/`. The unit of an
 
 | Assumption | Status | Note |
 |------------|--------|------|
-| `Churn = 'Yes'` means the customer had left by the time of the snapshot | Not testable | Taken from the dataset description |
+| `Churn = 'Yes'` means the customer left within the last month | Not testable | Taken from the Kaggle listing, checked 23 December 2026. Until then this charter said only that the customer had left by the time of the snapshot |
 | `MonthlyCharges` is the amount billed per month at the snapshot | Not testable | Taken from the dataset description |
-| Blank `TotalCharges` belong to new customers with no completed billing period | Partially validated | The Phase 0 record notes they are early-tenure customers; their exact tenure was not saved in a query ([phase_00_setup.md](docs/phase_00_setup.md)) |
+| Blank `TotalCharges` belong to new customers with no completed billing period | Validated | All 11 have a tenure of 0 months (`data/blank_total_charges.csv`) |
 | The 7,043 rows are distinct customers | Validated | The duplicate check returned no repeated customer IDs ([phase_01_sql.md](docs/phase_01_sql.md), query 2) |
 
 ---
 
 # Deliverables
 
-- 22 SQL queries in six scripts, and 17 CSV outputs
+- 22 SQL queries in six scripts, and 17 CSV outputs; four correction queries in a seventh script, with four CSV outputs
 - Excel workbook with Power Query data layer, a 10-KPI framework and four dashboards
 - Executive summary, data dictionary, eleven phase records and the project page
 
@@ -143,3 +146,4 @@ Every metric is computed in SQL (`sql/`) and exported to `data/`. The unit of an
 | July 2026 | Analysis, workbook, dashboards and documentation completed |
 | 26 Oct 2026 | Churn share, revenue-lost wording and high-risk claims corrected after the portfolio audit |
 | 29 Oct 2026 | Workbook data errors fixed (swapped contract shares, mislinked KPI card); dashboard wording corrected; this charter written retrospectively; README restructured to the playbook v3.4 layout |
+| 23 Dec 2026 | Explanations corrected after a review, with evidence in `sql/01f_correction_checks.sql` (see README → Corrections) |

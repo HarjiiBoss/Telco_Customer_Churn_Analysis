@@ -3,6 +3,7 @@
 > **Correction note (29 October 2026).** This record is kept as written in July 2026. Corrections made since are listed in [README → Corrections](../README.md#corrections); the current findings are in [executive_summary.md](executive_summary.md).
 >
 > - The "Revenue at Risk" labels and the chart title "Monthly Revenue at Risk vs Retained" were relabelled "Revenue Lost to Churn" and "Monthly Revenue Lost vs Retained" on 29 October 2026. The formulas and values are unchanged.
+> - **23 December 2026:** "Estimated LTV" is average tenure × average monthly charge, an estimate of charges paid to date. The Revenue dashboard now labels it that way; the table columns keep their names.
 
 **Tool:** Microsoft Excel (Mac)  
 **Sheet:** `Revenue_Stability`  

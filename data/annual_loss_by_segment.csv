@@ -1,0 +1,14 @@
+segment_type,segment,churned,avg_monthly_charge,monthly_charges_lost,annual_charges_lost
+Contract,Month-to-month,1655,73.02,120847.1,1450165.2
+Contract,"One year",166,85.05,14118.45,169421.4
+Contract,"Two year",48,86.78,4165.3,49983.6
+"Tenure band","0-12 months",1037,66.49,68954.25,827451
+"Tenure band","13-36 months",474,80.7,38249.6,458995.2
+"Tenure band","37+ months",358,89.18,31927,383124
+"Internet service","Fiber optic",1297,88.13,114300.05,1371600.6
+"Internet service",DSL,459,49.08,22529.2,270350.4
+"Internet service",No,113,20.37,2301.6,27619.2
+"Payment method","Electronic check",1071,78.7,84288.75,1011465
+"Payment method","Mailed check",308,54.56,16803.6,201643.2
+"Payment method","Bank transfer (automatic)",258,77.88,20091.9,241102.8
+"Payment method","Credit card (automatic)",232,77.36,17946.6,215359.2

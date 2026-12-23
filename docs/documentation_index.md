@@ -8,13 +8,13 @@ Central list of the project's documents. The project was run in eleven phases be
 
 | Document | Purpose | Status | Last Updated |
 |----------|---------|--------|--------------|
-| [README.md](../README.md) | Results, approach, reproducibility and corrections | ☑ Complete | 2026-10-30 |
-| [PROJECT_INFO.md](../PROJECT_INFO.md) | Project charter, written retrospectively: question, scope, metric definitions, risks, assumptions | ☑ Complete | 2026-10-29 |
-| [executive_summary.md](executive_summary.md) | Findings, recommendations and limitations for decision-makers | ☑ Complete | 2026-10-29 |
-| [data_dictionary.md](data_dictionary.md) | Every table and column in the workbook | ☑ Complete (moved from the repository root on 2026-10-29) | 2026-10-29 |
-| [published_surfaces.md](published_surfaces.md) | Every place the findings appear outside this repository (moved from the README on 2026-10-30) | ☑ Complete | 2026-12-22 |
-| [index.html](index.html) | Project page, published at taofeeksalami.com/Telco_Customer_Churn_Analysis | ☑ Complete | 2026-10-29 |
-| [../.figures-allow](../.figures-allow) | Derived figures checked by hand, with their calculations | ☑ Complete | 2026-10-29 |
+| [README.md](../README.md) | Results, approach, reproducibility and corrections | ☑ Complete | 2026-12-23 |
+| [PROJECT_INFO.md](../PROJECT_INFO.md) | Project charter, written retrospectively: question, scope, metric definitions, risks, assumptions | ☑ Complete | 2026-12-23 |
+| [executive_summary.md](executive_summary.md) | Findings, recommendations and limitations for decision-makers | ☑ Complete | 2026-12-23 |
+| [data_dictionary.md](data_dictionary.md) | Every table and column in the workbook | ☑ Complete (moved from the repository root on 2026-10-29) | 2026-12-23 |
+| [published_surfaces.md](published_surfaces.md) | Every place the findings appear outside this repository (moved from the README on 2026-10-30) | ☑ Complete | 2026-12-23 |
+| [index.html](index.html) | Project page, published at taofeeksalami.com/Telco_Customer_Churn_Analysis | ☑ Complete | 2026-12-23 |
+| [../.figures-allow](../.figures-allow) | Derived figures checked by hand, with their calculations | ☑ Complete | 2026-12-23 |
 
 ---
 
@@ -26,7 +26,7 @@ Central list of the project's documents. The project was run in eleven phases be
 | 1 | [phase_01_sql.md](phase_01_sql.md) | 1 Exploration; 2 Business analysis | 22 queries and their results. Carries a correction note |
 | 2 | [phase_02_excel_data_model.md](phase_02_excel_data_model.md) | 2 Business analysis | Power Query import and validation of the 17 CSV files |
 | 3 | [phase_03_kpi_framework.md](phase_03_kpi_framework.md) | 2 Business analysis | The 10-KPI framework. Carries a correction note |
-| 4 | [phase_04_churn_analysis.md](phase_04_churn_analysis.md) | 2 Business analysis | Customer pillar sheet and charts |
+| 4 | [phase_04_churn_analysis.md](phase_04_churn_analysis.md) | 2 Business analysis | Customer pillar sheet and charts. Carries a correction note |
 | 5 | [phase_05_revenue_stability.md](phase_05_revenue_stability.md) | 2 Business analysis | Revenue pillar sheet and charts. Carries a correction note |
 | 6 | [phase_06_segment_risk.md](phase_06_segment_risk.md) | 2 Business analysis | Risk pillar sheet and charts. Carries a correction note |
 | 7 | [phase_07_dashboard_design_and_documentation.md](phase_07_dashboard_design_and_documentation.md) | 5 Reporting | Dashboard design. Carries a correction note |
